@@ -1,0 +1,26 @@
+name: Build 97 Sound VST3
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 Plugin
+        run: cmake --build build --config Release --target 97Sound_VST3
+
+      - name: Upload 97Sound.vst3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: 97Sound-Windows-VST3
+          path: build/97Sound_artefacts/Release/VST3/97 Sound.vst3
